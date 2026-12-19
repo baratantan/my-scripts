@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "media_json_m3u_extractor",
+      "name": "Media JSON & M3U Builder",
+      "description": "استخراج العنوان والبوستر ورابط الفيديو بصيغتي JSON و M3U",
+      "type": "script",
+      "code": "let target = trim(input)\nlet html = httpGet(target)\nlet titleRaw = regexMatch(html, \"<title>([^<]+)</title>\")\nlet videoRaw = regexMatch(html, \"https?://[^\\\\s\\\"'<>]+\\\\.(mp4|m3u8|mpd)(\\\\?[^\\\\s\\\"'<>]*)?\")\nlet posterRaw = regexMatch(html, \"https?://[^\\\\s\\\"'<>]+/830x506/uploads/[^\\\\s\\\"'<>]+\\\\.(webp|jpg|png)\")\nlet title = replace(replace(trim(titleRaw), \"<title>\", \"\"), \"</title>\", \"\")\nlet videoUrl = trim(videoRaw)\nlet posterUrl = trim(posterRaw)\nprint(\"=== JSON FORMAT ===\")\nprint(\"{\")\nprint(\"  \\\"title\\\": \\\"\" + title + \"\\\",\")\nprint(\"  \\\"poster\\\": \\\"\" + posterUrl + \"\\\",\")\nprint(\"  \\\"stream_url\\\": \\\"\" + videoUrl + \"\\\"\")\nprint(\"}\")\nprint(\"=== M3U FORMAT ===\")\nprint(\"#EXTINF:-1 tvg-logo=\\\"\" + posterUrl + \"\\\",\" + title)\nprint(videoUrl)"
+    }
+  ]
+}
