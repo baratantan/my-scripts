@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "rules": [
+  "scripts": [
     {
       "id": "media_json_m3u_extractor",
       "name": "Media JSON & M3U Builder",
